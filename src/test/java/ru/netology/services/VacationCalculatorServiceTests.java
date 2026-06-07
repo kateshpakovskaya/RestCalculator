@@ -2,32 +2,19 @@ package ru.netology.services;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 
 public class VacationCalculatorServiceTests {
-    private static final int firstSuiteIncome = 10000;
-    private static final int firstSuiteExpenses = 3000;
-    private static final int firstSuiteThreshold = 20000;
-
-    private static final int secondSuiteIncome = 100000;
-    private static final int secondSuiteExpenses = 60000;
-    private static final int secondSuiteThreshold = 150000;
-
-    @Test
-    void testVacationCalculationFirstSuite() {
+    @ParameterizedTest
+    @CsvSource({
+            "3, 10000, 3000, 20000",
+            "2, 100000, 60000, 150000"
+    })
+    void testVacationCalculation(int expected, int income, int expenses, int threshold) {
         VacationCalculatorService sut = new VacationCalculatorService();
-        int expected = 3;
-        int actual = sut.calculateVacationMonthsCount(firstSuiteIncome, firstSuiteExpenses, firstSuiteThreshold);
-
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    void testVacationCalculationSecondSuite() {
-        VacationCalculatorService sut = new VacationCalculatorService();
-        int expected = 2;
-        int actual = sut.calculateVacationMonthsCount(secondSuiteIncome, secondSuiteExpenses, secondSuiteThreshold);
-
+        int actual = sut.calculateVacationMonthsCount(income, expenses, threshold);
         Assertions.assertEquals(expected, actual);
     }
 }
